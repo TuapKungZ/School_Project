@@ -13,7 +13,8 @@
     <nav class="navbar">
         <div class="container nav-container">
             <div class="nav-logo">
-                <i class="fas fa-school fa-2x"></i> <div class="logo-text">
+                <i class="fas fa-school fa-2x"></i> 
+                <div class="logo-text">
                     <h1>โรงเรียนบ้านคลองหนองเหล็ก</h1>
                     <p>Ban Khlong Nong Lek School</p>
                 </div>
@@ -24,7 +25,7 @@
                     <li><a href="#administration">โครงสร้างการบริหาร</a></li>
                     <li><a href="#contact">ติดต่อเรา</a></li>
                 </ul>
-                <a href="#" class="btn-login">เข้าสู่ระบบ</a>
+                <a href="#" class="btn-login" id="openLoginBtn">เข้าสู่ระบบ</a>
             </div>
         </div>
     </nav>
@@ -67,7 +68,6 @@
     <section id="about" class="section-padding bg-light">
         <div class="container">
             <h2 class="section-title center-text text-blue">เกี่ยวกับโรงเรียน</h2>
-            
             <div class="about-cards-grid">
                 <div class="info-card border-top-blue">
                     <div class="card-icon icon-blue"><i class="fas fa-map-marker-alt"></i></div>
@@ -132,57 +132,15 @@
                     <div class="person-details">
                         <h4>นางอุ่นจิตร มั่งเงิน</h4>
                         <p class="position">ครูชำนาญการ</p>
-                        <p class="affiliation">รักษาการผู้อำนวยการศูนย์พัฒนาเด็กเล็กบ้านยางเอน</p>
                     </div>
                 </div>
-                <div class="personnel-card border-left-red">
-                    <div class="person-initial icon-red-bg">ด</div>
-                    <div class="person-details">
-                        <h4>นางดลยา คงธนศุภกร</h4>
-                        <p class="position">ครูชำนาญการ</p>
-                        <p class="affiliation">รักษาการผู้อำนวยการศูนย์พัฒนาเด็กเล็กบ้านคุ้งวารี</p>
-                    </div>
                 </div>
-                <div class="personnel-card border-left-red">
-                    <div class="person-initial icon-red-bg">ก</div>
-                    <div class="person-details">
-                        <h4>นางสาวกิติญา ปานมณี</h4>
-                        <p class="position">ครูชำนาญการ</p>
-                        <p class="affiliation">รักษาการผู้อำนวยการศูนย์พัฒนาเด็กเล็กบ้านคลองหนองเหล็ก</p>
-                    </div>
-                </div>
-                <div class="personnel-card border-left-red">
-                    <div class="person-initial icon-red-bg">ร</div>
-                    <div class="person-details">
-                        <h4>นางรัชนี มงคลศวณิช</h4>
-                        <p class="position">ครูชำนาญการ</p>
-                        <p class="affiliation">สังกัด อบต.ท่าโพธิ์</p>
-                    </div>
-                </div>
-                <div class="personnel-card border-left-red">
-                    <div class="person-initial icon-red-bg">อ</div>
-                    <div class="person-details">
-                        <h4>นางอุไร จันทร์ศิริไพบูลย์</h4>
-                        <p class="position">ครูชำนาญการ</p>
-                        <p class="affiliation">รักษาการผู้อำนวยการศูนย์พัฒนาเด็กเล็กบ้านวังส้มซ่า</p>
-                    </div>
-                </div>
-                 <div class="personnel-card border-left-red">
-                    <div class="person-initial icon-red-bg">น</div>
-                    <div class="person-details">
-                        <h4>นางนภาพร คงตะโม่</h4>
-                        <p class="position">ครูชำนาญการ</p>
-                        <p class="affiliation">สังกัด อบต.ท่าโพธิ์</p>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
     <section id="contact" class="section-padding bg-light">
         <div class="container">
             <h2 class="section-title center-text text-blue">ติดต่อเรา</h2>
-            
             <div class="contact-layout">
                 <div class="contact-info-col">
                     <div class="contact-card border-left-blue">
@@ -207,10 +165,9 @@
                         </div>
                     </div>
                 </div>
-                
                 <div class="contact-map-col">
-                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3820.7469999999997!2d100.23!3d16.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM1LCsDQyJzAwLjAiTiAxMDDCsDEzJzQ4LjAiRQ!5e0!3m2!1sen!2sth!4v1600000000000!5m2!1sen!2sth" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    </div>
+                     <iframe src="https://maps.google.com/maps?q=โรงเรียนบ้านคลองหนองเหล็ก&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
             </div>
         </div>
     </section>
@@ -222,6 +179,93 @@
             <p class="credits">by นิสิตสาขาวิทยาการคอมพิวเตอร์ คณะวิทยาศาสตร์ มหาวิทยาลัยนเรศวร</p>
         </div>
     </footer>
+
+   <div id="authModal" class="modal-overlay">
+        <div class="login-container-modal">
+            <span class="close-btn">×</span>
+
+            <div class="school-logo-modal">
+                <i class="fa-solid fa-school"></i>
+            </div>
+
+            <div id="loginView">
+                <div class="header-text">
+                    <h1>เข้าสู่ระบบ</h1>
+                    <p>เลือกประเภทผู้ใช้งานของคุณ</p>
+                </div>
+
+                <div class="user-type-selector">
+                    <div class="type-option" data-type="parent">
+                        <i class="fa-solid fa-users"></i> ผู้ปกครอง
+                    </div>
+                    <div class="type-option active" data-type="teacher">
+                        <i class="fa-solid fa-graduation-cap"></i> ครูประจำชั้น
+                    </div>
+                    <div class="type-option" data-type="director">
+                        <i class="fa-solid fa-user-tie"></i> ผู้อำนวยการ
+                    </div>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group-new">
+                        <label>เลขประจำตัว</label>
+                        <input type="text" id="loginUser" placeholder="xxxxxx" required>
+                    </div>
+
+                    <div class="form-group-new">
+                        <label>รหัสผ่าน</label>
+                        <input type="password" id="loginPass" placeholder="........." required>
+                    </div>
+
+                    <button type="submit" class="btn-login-new">เข้าสู่ระบบ</button>
+                </form>
+
+                <div class="footer-link">
+                    <a href="#" id="gotoRegister">สมัครสมาชิกใหม่</a>
+                </div>
+            </div>
+
+            <div id="registerView" style="display: none;">
+                <div class="header-text">
+                    <h1>สมัครสมาชิก</h1>
+                    <p>สร้างบัญชีผู้ใช้งานใหม่</p>
+                </div>
+
+                <form id="registerForm">
+                    <div class="form-group-new">
+                        <label>ชื่อ-นามสกุล</label>
+                        <input type="text" id="regName" placeholder="ชื่อจริง นามสกุลจริง" required>
+                    </div>
+                    
+                    <div class="form-group-new">
+                        <label>สถานะ</label>
+                        <select id="regRole" class="input-select-new" required>
+                            <option value="parent">ผู้ปกครอง</option>
+                            <option value="teacher">ครูอาจารย์</option>
+                            <option value="director">ผู้อำนวยการ</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group-new">
+                        <label>Username</label>
+                        <input type="text" id="regUser" placeholder="ตั้งชื่อผู้ใช้งาน" required>
+                    </div>
+
+                    <div class="form-group-new">
+                        <label>รหัสผ่าน</label>
+                        <input type="password" id="regPass" placeholder="ตั้งรหัสผ่าน (4 ตัวขึ้นไป)" required>
+                    </div>
+
+                    <button type="submit" class="btn-login-new btn-register-color">ยืนยันการสมัคร</button>
+                </form>
+
+                <div class="footer-link">
+                    <a href="#" id="gotoLogin">กลับสู่หน้าเข้าสู่ระบบ</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

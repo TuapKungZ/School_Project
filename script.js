@@ -1,26 +1,122 @@
-// script.js - เพิ่มการทำงานพื้นฐาน
-
 document.addEventListener('DOMContentLoaded', function() {
-    // Smooth Scrolling สำหรับลิงก์ใน Navbar
-    // เมื่อคลิกที่ลิงก์ที่มีเครื่องหมาย # จะเลื่อนไปยังส่วนนั้นอย่างนุ่มนวล
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-            
-            if (targetElement) {
-                // คำนวณตำแหน่งโดยหักความสูงของ Navbar ออก เพื่อไม่ให้ Navbar บังหัวข้อ
-                const navbarHeight = document.querySelector('.navbar').offsetHeight;
-                const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+    
+    // --- 1. Modal Logic ---
+    const modal = document.getElementById('authModal');
+    const openLoginBtn = document.getElementById('openLoginBtn');
+    const closeBtn = document.querySelector('.close-btn');
 
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
+    // หน้าจอ Login / Register
+    const loginView = document.getElementById('loginView');
+    const registerView = document.getElementById('registerView');
+    const gotoRegister = document.getElementById('gotoRegister');
+    const gotoLogin = document.getElementById('gotoLogin');
+
+    // เปิด Modal
+    openLoginBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        // ถ้าล็อกอินแล้ว ไม่ต้องเปิด
+        if(openLoginBtn.classList.contains('logged-in')) return;
+        
+        modal.style.display = 'flex';
+        showLoginForm();
+    });
+
+    // ปิด Modal
+    const closeModal = () => modal.style.display = 'none';
+    closeBtn.addEventListener('click', closeModal);
+    window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // --- 2. สลับหน้า Login <-> Register ---
+    gotoRegister.addEventListener('click', (e) => {
+        e.preventDefault();
+        loginView.style.display = 'none';
+        registerView.style.display = 'block';
+    });
+
+    gotoLogin.addEventListener('click', (e) => {
+        e.preventDefault();
+        showLoginForm();
+    });
+
+    function showLoginForm() {
+        registerView.style.display = 'none';
+        loginView.style.display = 'block';
+    }
+
+    // --- 3. Tab Logic (แบบใหม่) ---
+    const typeOptions = document.querySelectorAll('.type-option');
+    let currentRole = 'teacher'; // default ตามต้นฉบับ
+
+    typeOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            // ลบ active เก่า
+            typeOptions.forEach(opt => opt.classList.remove('active'));
+            // ใส่ active ใหม่
+            this.classList.add('active');
+            
+            // อัปเดตตัวแปร role
+            currentRole = this.getAttribute('data-type');
+            console.log("Selected Role:", currentRole);
         });
     });
-    
-    console.log("Website loaded successfully!");
+
+    // --- 4. Login Action (Backend) ---
+    const loginForm = document.getElementById('loginForm');
+    loginForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('loginUser').value;
+        const password = document.getElementById('loginPass').value;
+
+        try {
+            const res = await fetch('http://localhost:3000/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, role: currentRole })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                alert(`ยินดีต้อนรับ: ${data.user.fullName}`);
+                closeModal();
+                openLoginBtn.innerHTML = `<i class="fas fa-user"></i> ${data.user.fullName}`;
+                openLoginBtn.classList.add('logged-in');
+            } else {
+                alert(data.message);
+            }
+        } catch (err) {
+            console.error(err);
+            alert("เชื่อมต่อ Server ไม่ได้");
+        }
+    });
+
+    // --- 5. Register Action (Backend) ---
+    const registerForm = document.getElementById('registerForm');
+    registerForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const fullName = document.getElementById('regName').value;
+        const role = document.getElementById('regRole').value;
+        const username = document.getElementById('regUser').value;
+        const password = document.getElementById('regPass').value;
+
+        try {
+            const res = await fetch('http://localhost:3000/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, role, fullName })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                alert("สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ");
+                showLoginForm();
+            } else {
+                alert("Error: " + data.message);
+            }
+        } catch (err) {
+            alert("เชื่อมต่อ Server ไม่ได้");
+        }
+    });
+
 });
