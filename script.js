@@ -61,6 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // --- 4. Login Action (Backend) ---
+   // --- 4. Login Action (Backend) ---
     const loginForm = document.getElementById('loginForm');
     loginForm.addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -69,6 +70,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const password = document.getElementById('loginPass').value;
 
         try {
+            // (สมมติว่า Backend API ถูกตั้งค่าให้ส่ง user object ที่มี property ชื่อ 'role' กลับมา)
             const res = await fetch('http://localhost:3000/api/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -76,17 +78,36 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
             const data = await res.json();
+            
             if (data.success) {
-                alert(`ยินดีต้อนรับ: ${data.user.fullName}`);
-                closeModal();
-                openLoginBtn.innerHTML = `<i class="fas fa-user"></i> ${data.user.fullName}`;
-                openLoginBtn.classList.add('logged-in');
+                
+                // === ส่วนที่ต้องเปลี่ยน: ตรวจสอบบทบาทและเปลี่ยนหน้า ===
+                const userRole = data.user.role; 
+                
+                switch (userRole) {
+                    case 'parent':
+                        window.location.href = 'parent-dashboard.html';
+                        break;
+                    case 'teacher':
+                        window.location.href = 'teacher-dashboard.html';
+                        break;
+                    case 'director':
+                        window.location.href = 'director-dashboard.html';
+                        break;
+                    default:
+                        // กรณีที่บทบาทไม่ตรงกับที่กำหนด
+                        alert("ล็อกอินสำเร็จ แต่บทบาทผู้ใช้ไม่ถูกต้อง กรุณาติดต่อผู้ดูแลระบบ");
+                        closeModal();
+                        break;
+                }
+                // ===================================================
+
             } else {
-                alert(data.message);
+                alert(data.message); // เช่น 'รหัสผ่านไม่ถูกต้อง'
             }
         } catch (err) {
             console.error(err);
-            alert("เชื่อมต่อ Server ไม่ได้");
+            alert("เกิดข้อผิดพลาดในการเชื่อมต่อ Server");
         }
     });
 

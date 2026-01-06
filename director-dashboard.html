@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Director Dashboard - Advanced Interactive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #F8FAFC; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+        
+        /* Interactive Elements */
+        .filter-chip { transition: all 0.2s; cursor: pointer; border: 1px solid transparent; }
+        .filter-chip.active { background-color: #EFF6FF; color: #2563EB; border-color: #BFDBFE; font-weight: 600; }
+        .filter-chip:hover:not(.active) { background-color: #F1F5F9; }
+
+        .gender-btn.active { background-color: #E2E8F0; color: #1E293B; font-weight: bold; }
+        
+        .duty-tab.active { border-bottom: 2px solid #3B82F6; color: #3B82F6; font-weight: bold; }
+        .duty-tab { color: #64748B; cursor: pointer; }
+
+        .toggle-checkbox:checked { right: 0; border-color: #EF4444; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #EF4444; }
+        .segmented-item.active { background-color: #3B82F6; color: white; box-shadow: 0 2px 5px rgba(59, 130, 246, 0.3); }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex overflow-hidden">
+
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col z-20 hidden lg:flex shrink-0">
+        <div class="h-16 flex items-center px-6 border-b border-slate-100">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold mr-3 shadow-blue-200 shadow-lg">BK</div>
+            <span class="font-bold text-lg text-slate-700">School Admin</span>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-700 rounded-xl font-semibold">
+                <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded-xl transition font-medium">
+                <i class="fa-solid fa-user-graduate w-5"></i> จัดการนักเรียน
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded-xl transition font-medium">
+                <i class="fa-solid fa-chalkboard-user w-5"></i> จัดการครู
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded-xl transition font-medium">
+                <i class="fa-solid fa-calendar-days w-5"></i> กิจกรรม
+            </a>
+        </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 z-10">
+            <h1 class="text-xl font-bold text-slate-800">แผงควบคุมผู้อำนวยการ</h1>
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden sm:block">
+                    <p class="text-sm font-bold">ผอ. สมชาย ใจดี</p>
+                    <p class="text-xs text-slate-500">สถานะ: ออนไลน์</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden border-2 border-white shadow-sm">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Director" alt="Profile">
+                </div>
+            </div>
+        </header>
+
+        <div class="px-6 py-4 bg-white border-b border-slate-200 shadow-sm shrink-0">
+            <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4 flex-wrap w-full lg:w-auto">
+                    <div class="flex flex-col">
+                        <label class="text-[10px] text-slate-400 font-bold uppercase mb-1 ml-1">ปีการศึกษา</label>
+                        <div class="relative">
+                            <select class="appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-40 p-2 pr-8 font-medium shadow-sm">
+                                <option>2567 / เทอม 2</option>
+                                <option>2567 / เทอม 1</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-slate-400"><i class="fa-solid fa-chevron-down text-xs"></i></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="text-[10px] text-slate-400 font-bold uppercase mb-1 ml-1">ระดับชั้น</label>
+                        <div class="bg-slate-100 p-1 rounded-lg inline-flex shadow-inner">
+                            <button class="segmented-item px-4 py-1.5 text-sm font-medium text-slate-500 rounded-md hover:text-slate-700">ปฐมวัย</button>
+                            <button class="segmented-item active px-4 py-1.5 text-sm font-medium text-white bg-white rounded-md">ประถม</button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="text-[10px] text-slate-400 font-bold uppercase mb-1 ml-1">วันที่</label>
+                        <div class="flex gap-2">
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400"><i class="fa-regular fa-calendar"></i></div>
+                                <input type="text" value="วันนี้ (Today)" class="bg-white border border-slate-200 text-slate-700 text-sm rounded-lg block w-32 pl-10 p-2 shadow-sm cursor-pointer" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-red-50 border border-red-100 px-4 py-2 rounded-xl shadow-sm ml-auto">
+                    <div class="text-right">
+                        <span class="block text-sm font-bold text-red-700">โหมดเฝ้าระวัง</span>
+                        <span class="block text-[10px] text-red-500">แสดงเฉพาะกลุ่มเสี่ยง</span>
+                    </div>
+                    <div class="relative inline-block w-12 align-middle select-none">
+                        <input type="checkbox" id="toggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-200 appearance-none cursor-pointer transition-all duration-300"/>
+                        <label for="toggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 cursor-pointer"></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-slate-50 p-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-2">
+                            <div class="p-2 bg-blue-100 text-blue-600 rounded-lg"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <h3 class="font-bold text-slate-700">จำนวนนักเรียน</h3>
+                        </div>
+                        <select id="studentClassSelect" onchange="updateStudentStats()" class="bg-slate-50 border border-slate-200 text-xs rounded-lg p-1.5 focus:ring-blue-500">
+                            <option value="all">ทุกระดับชั้น</option>
+                            <option value="p1">ชั้นประถมศึกษาปีที่ 1</option>
+                            <option value="p2">ชั้นประถมศึกษาปีที่ 2</option>
+                            <option value="p3">ชั้นประถมศึกษาปีที่ 3</option>
+                        </select>
+                    </div>
+
+                    <div class="flex bg-slate-100 rounded-lg p-1 mb-4">
+                        <button onclick="setStudentGender('all')" id="btn-stu-all" class="gender-btn active flex-1 py-1 text-xs rounded text-center transition">ทั้งหมด</button>
+                        <button onclick="setStudentGender('male')" id="btn-stu-male" class="gender-btn flex-1 py-1 text-xs rounded text-center transition text-slate-500">ชาย</button>
+                        <button onclick="setStudentGender('female')" id="btn-stu-female" class="gender-btn flex-1 py-1 text-xs rounded text-center transition text-slate-500">หญิง</button>
+                    </div>
+
+                    <div class="text-center py-4 flex-1 flex flex-col justify-center">
+                        <h2 class="text-5xl font-extrabold text-slate-800 tracking-tight" id="studentDisplayNumber">1,240</h2>
+                        <p class="text-sm text-slate-400 mt-2" id="studentLabel">นักเรียนทั้งหมด</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col h-full">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="p-2 bg-orange-100 text-orange-600 rounded-lg"><i class="fa-solid fa-id-badge"></i></div>
+                        <h3 class="font-bold text-slate-700">เวรประจำวัน</h3>
+                    </div>
+
+                    <div class="flex border-b border-slate-200 mb-4">
+                        <button onclick="setDuty('morning')" id="tab-morning" class="duty-tab active flex-1 pb-2 text-sm text-center">
+                            <i class="fa-regular fa-sun mr-1"></i> เวรเช้า (07:00)
+                        </button>
+                        <button onclick="setDuty('evening')" id="tab-evening" class="duty-tab flex-1 pb-2 text-sm text-center">
+                            <i class="fa-regular fa-moon mr-1"></i> เวรเย็น (16:00)
+                        </button>
+                    </div>
+
+                    <div id="duty-content" class="space-y-3 overflow-y-auto max-h-48">
+                        </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 lg:row-span-2 flex flex-col">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-2">
+                            <div class="p-2 bg-indigo-100 text-indigo-600 rounded-lg"><i class="fa-solid fa-chalkboard-user"></i></div>
+                            <h3 class="font-bold text-slate-700">ตารางสอนครู (Active)</h3>
+                        </div>
+                        <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">คาบปัจจุบัน</span>
+                    </div>
+
+                    <div class="flex bg-slate-100 rounded-lg p-1 mb-4 shrink-0">
+                        <button onclick="filterTeachers('all')" id="btn-tch-all" class="gender-btn active flex-1 py-1 text-xs rounded text-center transition">ทั้งหมด</button>
+                        <button onclick="filterTeachers('male')" id="btn-tch-male" class="gender-btn flex-1 py-1 text-xs rounded text-center transition text-slate-500">ครูชาย</button>
+                        <button onclick="filterTeachers('female')" id="btn-tch-female" class="gender-btn flex-1 py-1 text-xs rounded text-center transition text-slate-500">ครูหญิง</button>
+                    </div>
+
+                    <div id="teacher-list" class="space-y-3 overflow-y-auto flex-1 pr-2 max-h-[400px]">
+                        </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 lg:col-span-2 h-full">
+                    <h3 class="font-bold text-lg text-slate-800 mb-4">กิจกรรมที่กำลังมา (Upcoming Activities)</h3>
+                    
+                    <div class="flex gap-2 overflow-x-auto pb-3 mb-2 no-scrollbar">
+                        <span onclick="filterActivity('all', this)" class="filter-chip active text-xs px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 whitespace-nowrap">ทั้งหมด</span>
+                        <span onclick="filterActivity('public', this)" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white text-slate-500 border border-slate-200 whitespace-nowrap">จิตสาธารณะ</span>
+                        <span onclick="filterActivity('recreation', this)" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white text-slate-500 border border-slate-200 whitespace-nowrap">นันทนาการ</span>
+                        <span onclick="filterActivity('ethics', this)" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white text-slate-500 border border-slate-200 whitespace-nowrap">คุณธรรม</span>
+                        <span onclick="filterActivity('academic', this)" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white text-slate-500 border border-slate-200 whitespace-nowrap">วิชาการ</span>
+                        <span onclick="filterActivity('art', this)" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white text-slate-500 border border-slate-200 whitespace-nowrap">ศิลปวัฒนธรรม</span>
+                        <span onclick="filterActivity('sport', this)" class="filter-chip text-xs px-3 py-1.5 rounded-full bg-white text-slate-500 border border-slate-200 whitespace-nowrap">กีฬา/สุขภาพ</span>
+                    </div>
+
+                    <div id="activity-list" class="space-y-4 max-h-[250px] overflow-y-auto pr-2">
+                        </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- 1. STUDENT LOGIC ---
+        const studentData = {
+            'all': { total: 1240, male: 600, female: 640 },
+            'p1': { total: 200, male: 95, female: 105 },
+            'p2': { total: 210, male: 100, female: 110 },
+            'p3': { total: 195, male: 90, female: 105 }
+        };
+        let currentClass = 'all';
+
+        function updateStudentStats() {
+            currentClass = document.getElementById('studentClassSelect').value;
+            // Reset buttons visually to 'All' when class changes
+            setStudentGender('all');
+        }
+
+        function setStudentGender(gender) {
+            // UI Update
+            ['all', 'male', 'female'].forEach(g => {
+                const btn = document.getElementById(`btn-stu-${g}`);
+                if (g === gender) {
+                    btn.classList.add('active', 'bg-slate-200', 'text-slate-800');
+                    btn.classList.remove('text-slate-500');
+                } else {
+                    btn.classList.remove('active', 'bg-slate-200', 'text-slate-800');
+                    btn.classList.add('text-slate-500');
+                }
+            });
+
+            // Data Update
+            const data = studentData[currentClass];
+            const display = document.getElementById('studentDisplayNumber');
+            const label = document.getElementById('studentLabel');
+
+            if (gender === 'all') {
+                display.innerText = data.total.toLocaleString();
+                label.innerText = "นักเรียนทั้งหมด";
+                display.className = "text-5xl font-extrabold text-slate-800 tracking-tight";
+            } else if (gender === 'male') {
+                display.innerText = data.male.toLocaleString();
+                label.innerText = "นักเรียนชาย";
+                display.className = "text-5xl font-extrabold text-blue-600 tracking-tight";
+            } else {
+                display.innerText = data.female.toLocaleString();
+                label.innerText = "นักเรียนหญิง";
+                display.className = "text-5xl font-extrabold text-pink-500 tracking-tight";
+            }
+        }
+
+        // --- 2. TEACHER LOGIC ---
+        const teachers = [
+            { name: "ครูสมศรี ใจดี", gender: "female", subject: "คณิตศาสตร์ (ป.4)", time: "09:00 - 10:00", position: "ครูชำนาญการพิเศษ", img: "https://api.dicebear.com/7.x/avataaars/svg?seed=T1" },
+            { name: "ครูวิชัย กล้าหาญ", gender: "male", subject: "พลศึกษา (ป.2)", time: "09:00 - 10:00", position: "ครูผู้ช่วย", img: "https://api.dicebear.com/7.x/avataaars/svg?seed=T2" },
+            { name: "ครูมานี มีตา", gender: "female", subject: "ภาษาไทย (ป.1)", time: "10:00 - 11:00", position: "ครูชำนาญการ", img: "https://api.dicebear.com/7.x/avataaars/svg?seed=T3" },
+            { name: "ครูปิติ รักเรียน", gender: "male", subject: "วิทยาศาสตร์ (ป.6)", time: "08:30 - 09:30", position: "หัวหน้าหมวดวิทย์", img: "https://api.dicebear.com/7.x/avataaars/svg?seed=T4" },
+            { name: "ครูชูใจ สีใส", gender: "female", subject: "ศิลปะ (ป.3)", time: "13:00 - 14:00", position: "ครูอัตราจ้าง", img: "https://api.dicebear.com/7.x/avataaars/svg?seed=T5" },
+        ];
+
+        function filterTeachers(filter) {
+            // UI Update
+            ['all', 'male', 'female'].forEach(g => {
+                const btn = document.getElementById(`btn-tch-${g}`);
+                if (g === filter) {
+                    btn.classList.add('active', 'bg-slate-200', 'text-slate-800');
+                    btn.classList.remove('text-slate-500');
+                } else {
+                    btn.classList.remove('active', 'bg-slate-200', 'text-slate-800');
+                    btn.classList.add('text-slate-500');
+                }
+            });
+
+            const list = document.getElementById('teacher-list');
+            list.innerHTML = ''; // Clear
+
+            teachers.forEach(t => {
+                if (filter === 'all' || t.gender === filter) {
+                    const item = `
+                        <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 hover:shadow-md transition bg-slate-50/50">
+                            <img src="${t.img}" class="w-10 h-10 rounded-full bg-white border">
+                            <div class="flex-1">
+                                <h4 class="text-sm font-bold text-slate-700">${t.name}</h4>
+                                <p class="text-[10px] text-slate-500">${t.position}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs font-semibold text-blue-600">${t.subject}</p>
+                                <p class="text-[10px] text-slate-400"><i class="fa-regular fa-clock"></i> ${t.time}</p>
+                            </div>
+                        </div>
+                    `;
+                    list.innerHTML += item;
+                }
+            });
+        }
+
+        // --- 3. DUTY LOGIC ---
+        function setDuty(time) {
+            const morningTab = document.getElementById('tab-morning');
+            const eveningTab = document.getElementById('tab-evening');
+            const content = document.getElementById('duty-content');
+
+            if (time === 'morning') {
+                morningTab.classList.add('active');
+                eveningTab.classList.remove('active');
+                content.innerHTML = `
+                    <div class="flex items-center gap-3 p-3 bg-orange-50 rounded-xl border border-orange-100">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Duty1" class="w-10 h-10 rounded-full bg-white">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">ครูสมชาย (จุดหน้าประตู)</p>
+                            <p class="text-xs text-orange-600">เวรประจำวันอังคาร</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-orange-50 rounded-xl border border-orange-100">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Duty2" class="w-10 h-10 rounded-full bg-white">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">ครูวิไล (จุดโรงอาหาร)</p>
+                            <p class="text-xs text-orange-600">เวรประจำวันอังคาร</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                morningTab.classList.remove('active');
+                eveningTab.classList.add('active');
+                content.innerHTML = `
+                    <div class="flex items-center gap-3 p-3 bg-purple-50 rounded-xl border border-purple-100">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Duty3" class="w-10 h-10 rounded-full bg-white">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">ครูมานะ (ส่งนักเรียนกลับ)</p>
+                            <p class="text-xs text-purple-600">เวรประจำวันอังคาร</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // --- 4. ACTIVITY LOGIC ---
+        const activities = [
+            { type: 'academic', name: 'สัปดาห์วิทยาศาสตร์', date: '12 ม.ค.', rating: 9, color: 'blue' },
+            { type: 'public', name: 'Big Cleaning Day', date: '15 ม.ค.', rating: 7, color: 'green' },
+            { type: 'art', name: 'ประกวดดนตรีไทย', date: '02 ก.พ.', rating: 10, color: 'pink' },
+            { type: 'sport', name: 'แข่งขันฟุตซอล', date: '14 ก.พ.', rating: 8, color: 'orange' },
+            { type: 'ethics', name: 'ค่ายธรรมะสัญจร', date: '20 ก.พ.', rating: 9, color: 'yellow' },
+            { type: 'recreation', name: 'งานวันเด็กแห่งชาติ', date: '10 ม.ค.', rating: 10, color: 'purple' },
+        ];
+
+        const typeLabels = {
+            'academic': 'วิชาการ', 'public': 'จิตสาธารณะ', 'art': 'ศิลปวัฒนธรรม', 
+            'sport': 'กีฬา/สุขภาพ', 'ethics': 'คุณธรรม', 'recreation': 'นันทนาการ'
+        };
+
+        function filterActivity(type, element) {
+            // UI Chip Update
+            document.querySelectorAll('.filter-chip').forEach(el => {
+                el.classList.remove('active', 'bg-slate-100', 'text-slate-600');
+                el.classList.add('bg-white', 'text-slate-500', 'border', 'border-slate-200');
+            });
+            element.classList.remove('bg-white', 'text-slate-500', 'border', 'border-slate-200');
+            element.classList.add('active', 'bg-blue-50', 'text-blue-600', 'border-blue-200', 'font-bold');
+
+            // List Update
+            const list = document.getElementById('activity-list');
+            list.innerHTML = '';
+            
+            activities.forEach(act => {
+                if (type === 'all' || act.type === type) {
+                    const stars = Array(5).fill(0).map((_, i) => 
+                        i < Math.round(act.rating / 2) ? '<i class="fa-solid fa-star text-yellow-400 text-[10px]"></i>' : '<i class="fa-regular fa-star text-slate-300 text-[10px]"></i>'
+                    ).join('');
+                    
+                    const item = `
+                        <div class="flex gap-3 pb-3 border-b border-slate-50 last:border-0">
+                            <div class="w-12 h-12 rounded-xl bg-${act.color}-100 text-${act.color}-600 flex flex-col items-center justify-center shrink-0">
+                                <span class="text-[10px] font-bold">${act.date.split(' ')[1]}</span>
+                                <span class="text-lg font-bold leading-none">${act.date.split(' ')[0]}</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-${act.color}-50 text-${act.color}-700 font-bold mb-1 inline-block">${typeLabels[act.type]}</span>
+                                    <div class="flex items-center gap-1 bg-yellow-50 px-1.5 rounded border border-yellow-100">${stars}</div>
+                                </div>
+                                <h4 class="text-sm font-bold text-slate-800">${act.name}</h4>
+                            </div>
+                        </div>
+                    `;
+                    list.innerHTML += item;
+                }
+            });
+        }
+
+        // Initialize
+        filterTeachers('all');
+        setDuty('morning');
+        filterActivity('all', document.querySelector('.filter-chip.active'));
+    </script>
+</body>
+</html>
